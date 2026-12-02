@@ -6,7 +6,6 @@ Small miscellaneous library for Airframe Ultra modding.
 - In Visual Studio, add it as a Shared Project Reference.  
   <img width="286" height="104" alt="image" src="https://github.com/user-attachments/assets/5d545698-4ba6-4662-b0f4-fb5f2fc025c5" />  
   <img width="445" height="107" alt="image" src="https://github.com/user-attachments/assets/90a49bd0-b435-43cc-9b83-d553b3ceb4d6" />
-- Add this assembly attribute: `[assembly: MelonAdditionalDependencies("Crowbar")]`
 
 ## Features
 ### ActionMenu

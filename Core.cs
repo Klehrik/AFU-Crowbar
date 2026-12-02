@@ -1,7 +1,10 @@
 ﻿using MelonLoader;
+using AirframeAPI.Registration;
 
-[assembly: MelonInfo(typeof(Crowbar.Core), "Crowbar", "1.0.6", "Klehrik", null)]
 [assembly: MelonGame("Videocult", "Airframe")]
+[assembly: MelonInfo(typeof(Crowbar.Core), "Crowbar", "1.0.7", "Klehrik", null)]
+[assembly: MelonColor(255, 58, 68, 102)]
+[assembly: AirframeModTags(typeof(Crowbar.Core), ModTags.CanJoinVanilla)]
 
 namespace Crowbar;
 

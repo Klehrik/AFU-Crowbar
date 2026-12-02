@@ -1,3 +1,6 @@
+### 1.0.7
+- Added AirframeAPI dependency and tags.
+
 ### 1.0.6
 - Small method parameter tweak to previous update.
 

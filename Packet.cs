@@ -49,7 +49,7 @@ public class Packet
         {
             if (pair.Key == IdentifierKey)
             {
-                throw new ArgumentException("Do not use the key '__identifier'.");
+                throw new ArgumentException($"The key '{IdentifierKey}' is reserved.");
             }
             table.Add(pair.Key, pair.Value);
         }
@@ -67,10 +67,10 @@ public class Packet
         static void Postfix(Il2CppPhoton.Realtime.Player targetPlayer, PhotonHashtable changedProps)
         {
             if (targetPlayer.IsLocal) return;
-            if (!changedProps.ContainsKey("Crowbar_Packet")) return;
+            if (!changedProps.ContainsKey(CustomPropertyName)) return;
 
             // Convert PhotonHashtable to Dictionary
-            var table = changedProps["Crowbar_Packet"].Cast<PhotonHashtable>();
+            var table = changedProps[CustomPropertyName].Cast<PhotonHashtable>();
             var dict = new Dictionary<string, string>();
             string identifier = null;
             foreach (var pair in table)

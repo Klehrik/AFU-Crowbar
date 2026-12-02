@@ -1,9 +1,10 @@
 ﻿{
     "name": "Crowbar",
-    "version_number": "1.0.6",
+    "version_number": "1.0.7",
     "description": "Small miscellaneous library for Airframe Ultra modding.",
     "website_url": "https://github.com/Klehrik/AFU-Crowbar",
     "dependencies": [
-        "LavaGang-MelonLoader-0.7.3"
+        "LavaGang-MelonLoader-0.7.3",
+        "blankochan-AirframeAPI-1.0.0"
     ]
 }

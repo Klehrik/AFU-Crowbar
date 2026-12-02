@@ -144,7 +144,6 @@ public static class Misc
         if (frame.Has<Il2CppQuantum.ParticipatingPlayer>(r)) sb.Append("Il2CppQuantum.ParticipatingPlayer\n");
         if (frame.Has<Il2CppQuantum.PathBlocker>(r)) sb.Append("Il2CppQuantum.PathBlocker\n");
         if (frame.Has<Il2CppQuantum.Pickup>(r)) sb.Append("Il2CppQuantum.Pickup\n");
-        if (frame.Has<Il2CppQuantum.PickupLockedForEntity>(r)) sb.Append("Il2CppQuantum.PickupLockedForEntity\n");
         if (frame.Has<Il2CppQuantum.PillsAddiction>(r)) sb.Append("Il2CppQuantum.PillsAddiction\n");
         if (frame.Has<Il2CppQuantum.Pipe>(r)) sb.Append("Il2CppQuantum.Pipe\n");
         if (frame.Has<Il2CppQuantum.PlasmaBall>(r)) sb.Append("Il2CppQuantum.PlasmaBall\n");

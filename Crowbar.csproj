@@ -7,7 +7,7 @@
 		<LangVersion>default</LangVersion>
 		<IsPackable>false</IsPackable>
 		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.6.0</FileVersion>
+		<FileVersion>1.0.7</FileVersion>
 		<NeutralLanguage>en-US</NeutralLanguage>
 		<AssemblyName>Crowbar</AssemblyName>
 		<LangVersion>latest</LangVersion>
@@ -15,6 +15,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<Reference Include="AirframeAPI">
+		  <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Airframe Ultra\Mods\AirframeAPI.dll</HintPath>
+		</Reference>
 		<Reference Include="Assembly-CSharp">
 			<HintPath>$(GamePath)/MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
 		</Reference>
