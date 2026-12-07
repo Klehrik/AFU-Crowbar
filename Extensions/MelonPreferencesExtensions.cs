@@ -1,8 +1,8 @@
 ﻿using MelonLoader;
 
-namespace Crowbar;
+namespace Crowbar.Extensions;
 
-public static class Extensions
+public static class MelonPreferencesExtensions
 {
     /// <summary>
     /// Creates a new entry with the given identifier, or overwrites the existing one. <br></br>
@@ -11,7 +11,6 @@ public static class Extensions
     /// <param name="value">The value to write.</param>
     public static MelonPreferences_Entry<T> OverwriteEntry<T>(this MelonPreferences_Category category, string identifier, T value)
     {
-        // Why doesn't this exist
         MelonPreferences_Entry<T> entry;
         if (!category.HasEntry(identifier))
         {

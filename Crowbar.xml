@@ -4,130 +4,140 @@
         <name>Crowbar</name>
     </assembly>
     <members>
-        <member name="T:Crowbar.ActionMenu">
+        <member name="T:Crowbar.Features.ActionMenu">
             <summary>
             Allows for adding new options to the action menu. <br></br>
             Works by hijacking <c>SpecialActionCommand</c> and using unique action IDs.
             </summary>
         </member>
-        <member name="M:Crowbar.ActionMenu.RegisterForCollection(System.Action)">
+        <member name="M:Crowbar.Features.ActionMenu.RegisterForCollection(System.Action)">
             <summary>
             Registers a function to be called whenever option collection happens for the menu.
             </summary>
             <param name="callback"><c>AddOption</c> should be called in here to add options.</param>
         </member>
-        <member name="M:Crowbar.ActionMenu.AddOption(Crowbar.ActionMenu.Option,System.String,System.Boolean)">
+        <member name="M:Crowbar.Features.ActionMenu.AddOption(Crowbar.Features.ActionMenu.Option,System.String,System.Boolean)">
             <summary>
             Adds an option to the action menu.
             </summary>
             <param name="selectable">If <c>false</c>, the option will be grayed out. <br></br><c>true</c> by default.</param>
             <exception cref="T:System.InvalidOperationException"></exception>
         </member>
-        <member name="M:Crowbar.ActionMenu.AddOption(Crowbar.ActionMenu.Option,System.Boolean)">
+        <member name="M:Crowbar.Features.ActionMenu.AddOption(Crowbar.Features.ActionMenu.Option,System.Boolean)">
             <summary>
             Adds an option to the action menu.
             </summary>
             <param name="selectable">If <c>false</c>, the option will be grayed out. <br></br><c>true</c> by default.</param>
             <exception cref="T:System.InvalidOperationException"></exception>
         </member>
-        <member name="T:Crowbar.ActionMenu.Option">
+        <member name="T:Crowbar.Features.ActionMenu.Option">
             <summary>
             Represents an action menu option.
             </summary>
         </member>
-        <member name="P:Crowbar.ActionMenu.Option.ID">
+        <member name="P:Crowbar.Features.ActionMenu.Option.ID">
             <summary>
             The unique action ID of the option. <br></br>
             These start at <c>10000</c>.
             </summary>
         </member>
-        <member name="P:Crowbar.ActionMenu.Option.Label">
+        <member name="P:Crowbar.Features.ActionMenu.Option.Label">
             <summary>
             The default label for the option. <br></br>
             Used if one is not explicitly passed to <c>AddOption</c>.
             </summary>
         </member>
-        <member name="M:Crowbar.ActionMenu.Option.#ctor(System.Action,System.String)">
+        <member name="M:Crowbar.Features.ActionMenu.Option.#ctor(System.Action,System.String)">
             <param name="callback">The function to call when the option is selected.</param>
         </member>
-        <member name="M:Crowbar.ActionMenu.Option.#ctor(System.Action)">
+        <member name="M:Crowbar.Features.ActionMenu.Option.#ctor(System.Action)">
             <param name="callback">The function to call when the option is selected.</param>
         </member>
-        <member name="T:Crowbar.Command">
+        <member name="T:Crowbar.Features.Command">
             <summary>
             Allows for creating custom DeterministicCommands. <br></br>
             Works by hijacking <c>SpecialActionCommand</c> and using unique action IDs.
             </summary>
         </member>
-        <member name="P:Crowbar.Command.Identifier">
+        <member name="P:Crowbar.Features.Command.Identifier">
             <summary>
             The unique identifier for this command.
             </summary>
         </member>
-        <member name="M:Crowbar.Command.#ctor(System.String,System.Action{Il2CppQuantum.Frame})">
+        <member name="M:Crowbar.Features.Command.#ctor(System.String,System.Action{Il2CppQuantum.Frame})">
             <param name="callback"><para>The function to call when the command is sent.</para> <para>It is called for every client, including the caller. <br></br>For the caller specifically, it is called multiple times (on every predicted frame <br></br>plus the final verified one); if you don't want this, add a check for <c>Frame.IsVerified</c>.</para></param>
         </member>
-        <member name="M:Crowbar.Command.Send(System.String@)">
+        <member name="M:Crowbar.Features.Command.Send(System.String@)">
             <summary>
             Executes the command for every client.
             </summary>
             <param name="error">The error message on a fail (usually when the local <c>Humanoid_View</c> does not exist yet).</param>
             <returns><c>true</c> if successful.</returns>
         </member>
-        <member name="M:Crowbar.Command.Send">
+        <member name="M:Crowbar.Features.Command.Send">
             <summary>
             Executes the command for every client.
             </summary>
             <returns><c>true</c> if successful.</returns>
         </member>
-        <member name="M:Crowbar.Extensions.OverwriteEntry``1(MelonLoader.MelonPreferences_Category,System.String,``0)">
-            <summary>
-            Creates a new entry with the given identifier, or overwrites the existing one. <br></br>
-            </summary>
-            <param name="identifier">The entry identifier.</param>
-            <param name="value">The value to write.</param>
-        </member>
-        <member name="T:Crowbar.Misc">
-            <summary>
-            Contains miscellaneous helper methods.
-            </summary>
-        </member>
-        <member name="M:Crowbar.Misc.GetLocalHumanoidView">
-            <summary>
-            Returns the <c>Humanoid_View</c> belonging to the local player.
-            </summary>
-        </member>
-        <member name="M:Crowbar.Misc.IsHost">
-            <summary>
-            Returns <c>true</c> if this client is the room host. <br></br>
-            Always <c>true</c> outside of an online room.
-            </summary>
-        </member>
-        <member name="M:Crowbar.Misc.PrintComponentList(Il2CppQuantum.EntityRef)">
-            <summary>
-            Prints a list of components belonging to a Quantum entity.
-            </summary>
-        </member>
-        <member name="T:Crowbar.Packet">
+        <member name="T:Crowbar.Features.Packet">
             <summary>
             Allows for sending an arbitrary string dictionary to all other players; this should <i>not</i> be done often. <br></br>
             Works by making use of <c>Realtime.Player.CustomProperties</c>. <br></br><br></br>
             Do <i>not</i> use the key <c>"__identifier"</c> since that is reserved for internal use.
             </summary>
         </member>
-        <member name="P:Crowbar.Packet.Identifier">
+        <member name="P:Crowbar.Features.Packet.Identifier">
             <summary>
             The unique identifier for this packet.
             </summary>
         </member>
-        <member name="M:Crowbar.Packet.#ctor(System.String,System.Action{Il2CppPhoton.Realtime.Player,System.Collections.Generic.Dictionary{System.String,System.String}})">
+        <member name="M:Crowbar.Features.Packet.#ctor(System.String,System.Action{Il2CppPhoton.Realtime.Player,System.Collections.Generic.Dictionary{System.String,System.String}})">
             <param name="callback">The function to call when the packet is received. <br></br>It is called for every client except the sender.</param>
         </member>
-        <member name="M:Crowbar.Packet.Send(System.Collections.Generic.Dictionary{System.String,System.String})">
+        <member name="M:Crowbar.Features.Packet.Send(System.Collections.Generic.Dictionary{System.String,System.String})">
             <summary>
             Sends an arbitrary string dictionary to all other clients.
             </summary>
             <returns><c>true</c> if successful.</returns>
+        </member>
+        <member name="M:Crowbar.Extensions.MelonPreferencesExtensions.OverwriteEntry``1(MelonLoader.MelonPreferences_Category,System.String,``0)">
+            <summary>
+            Creates a new entry with the given identifier, or overwrites the existing one. <br></br>
+            </summary>
+            <param name="identifier">The entry identifier.</param>
+            <param name="value">The value to write.</param>
+        </member>
+        <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.GetVerifiedFrame(Il2CppQuantum.QuantumRunner)">
+            <summary>
+            Returns the most recent verified <c>Il2CppQuantum.Frame</c> if it exists.
+            </summary>
+        </member>
+        <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.GetPredictedFrame(Il2CppQuantum.QuantumRunner)">
+            <summary>
+            Returns the most recent predicted <c>Il2CppQuantum.Frame</c> if it exists.
+            </summary>
+        </member>
+        <member name="T:Crowbar.Utils.Misc">
+            <summary>
+            Contains miscellaneous helper methods.
+            </summary>
+        </member>
+        <member name="M:Crowbar.Utils.Misc.GetLocalHumanoidView">
+            <summary>
+            Returns the <c>Humanoid_View</c> belonging to the local player.
+            </summary>
+        </member>
+        <member name="M:Crowbar.Utils.Misc.IsHost">
+            <summary>
+            Returns <c>true</c> if this client is the room host. <br></br>
+            Always <c>true</c> outside of an online room.
+            </summary>
+        </member>
+        <member name="M:Crowbar.Utils.Misc.PrintComponentList(Il2CppQuantum.EntityRef)">
+            <summary>
+            Prints a list of components belonging to a Quantum entity.
+            </summary>
         </member>
     </members>
 </doc>

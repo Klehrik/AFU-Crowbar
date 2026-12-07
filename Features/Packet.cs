@@ -2,7 +2,7 @@
 using Il2Cpp;
 using Il2CppPhoton.Client;
 
-namespace Crowbar;
+namespace Crowbar.Features;
 
 /// <summary>
 /// Allows for sending an arbitrary string dictionary to all other players; this should <i>not</i> be done often. <br></br>

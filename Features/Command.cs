@@ -1,9 +1,10 @@
 ﻿using System.Text;
+using Crowbar.Utils;
 using HarmonyLib;
 using Il2CppQuantum;
 using Il2CppQuantum_Core;
 
-namespace Crowbar;
+namespace Crowbar.Features;
 
 /// <summary>
 /// Allows for creating custom DeterministicCommands. <br></br>
@@ -27,7 +28,7 @@ public class Command
         // Sync command identifier<->ID mapping with the host's upon joining a room
         packet = new Packet(
             "Crowbar_Command",
-            (Il2CppPhoton.Realtime.Player player, Dictionary<string, string> data) =>
+            (player, data) =>
             {
                 var sb = new StringBuilder("Incoming host command mappings:");
                 foreach (var command in data)

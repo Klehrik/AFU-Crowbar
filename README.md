@@ -7,8 +7,9 @@ Small miscellaneous library for Airframe Ultra modding.
   <img width="286" height="104" alt="image" src="https://github.com/user-attachments/assets/5d545698-4ba6-4662-b0f4-fb5f2fc025c5" />  
   <img width="445" height="107" alt="image" src="https://github.com/user-attachments/assets/90a49bd0-b435-43cc-9b83-d553b3ceb4d6" />
 
-## Features
-### ActionMenu
+## Documentation
+### `Crowbar.Features`
+#### ActionMenu
 ```cs
 var option = new ActionMenu.Option(
     // This function will run when the option is selected
@@ -40,7 +41,7 @@ ActionMenu.RegisterForCollection(
 );
 ```
 
-### Command
+#### Command
 ```cs
 var cmd = new Command(
     // The unique identifier for the command; consider prepending your mod name or something
@@ -65,7 +66,7 @@ var cmd = new Command(
 cmd.Send();
 ```
 
-### Packet
+#### Packet
 ```cs
 var packet = new Packet(
     // The unique identifier for the packet; consider prepending your mod name or something
@@ -90,7 +91,10 @@ packet.Send(
 );
 ```
 
-### Misc
+---
+
+### `Crowbar.Utils`
+#### Misc
 ```cs
 // Returns the Humanoid_View belonging to the local player.
 public static Humanoid_View GetLocalHumanoidView()
@@ -103,8 +107,20 @@ public static bool IsHost()
 public static void PrintComponentList(EntityRef r)
 ```
 
-### Extensions
+---
+
+### `Crowbar.Extensions`
+#### MelonPreferencesExtensions
 ```cs
 // Creates a new entry with the given identifier, or overwrites the existing one.
 public static MelonPreferences_Entry<T> OverwriteEntry<T>(this MelonPreferences_Category category, string identifier, T value)
+```
+
+#### QuantumRunnerExtensions
+```cs
+// Returns the most recent verified `Il2CppQuantum.Frame` if it exists.
+public static Frame? GetVerifiedFrame(this QuantumRunner runner)
+
+// Returns the most recent predicted `Il2CppQuantum.Frame` if it exists.
+public static Frame? GetPredictedFrame(this QuantumRunner runner)
 ```

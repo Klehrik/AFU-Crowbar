@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using Il2CppHUD;
 
-namespace Crowbar;
+namespace Crowbar.Features;
 
 /// <summary>
 /// Allows for adding new options to the action menu. <br></br>
@@ -125,7 +125,7 @@ public static class ActionMenu
     {
         [HarmonyPostfix]
         [HarmonyPatch(nameof(RadialMenu_Component.HandleSelection))]
-        static void HandleSelectionPostfix(Il2CppHUD.RadialMenu_Component __instance, ref int selectedItemIndex, ref int selectedItemValue)
+        static void HandleSelectionPostfix(RadialMenu_Component __instance, ref int selectedItemIndex, ref int selectedItemValue)
         {
             // Intercept action IDs that are used here
             if (Option.callbacks.ContainsKey(selectedItemValue))

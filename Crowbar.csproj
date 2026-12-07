@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<TargetFramework>net6.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>disable</Nullable>
+		<Nullable>enable</Nullable>
 		<RootNamespace>Crowbar</RootNamespace>
 		<LangVersion>default</LangVersion>
 		<IsPackable>false</IsPackable>
@@ -592,12 +592,13 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Include="ActionMenu.cs" />
-		<Compile Include="Command.cs" />
+		<Compile Include="Features\ActionMenu.cs" />
+		<Compile Include="Features\Command.cs" />
 		<Compile Include="Core.cs" />
-		<Compile Include="Extensions.cs" />
-		<Compile Include="Misc.cs" />
-		<Compile Include="Packet.cs" />
+		<Compile Include="Extensions\MelonPreferencesExtensions.cs" />
+		<Compile Include="Extensions\QuantumRunnerExtensions.cs" />
+		<Compile Include="Utils\Misc.cs" />
+		<Compile Include="Features\Packet.cs" />
 		<Content Include="Directory.Build.props" />
 	</ItemGroup>
 	
