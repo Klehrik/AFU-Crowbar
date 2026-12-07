@@ -11,16 +11,12 @@ public static class MelonPreferencesExtensions
     /// <param name="value">The value to write.</param>
     public static MelonPreferences_Entry<T> OverwriteEntry<T>(this MelonPreferences_Category category, string identifier, T value)
     {
-        MelonPreferences_Entry<T> entry;
         if (!category.HasEntry(identifier))
         {
-            entry = category.CreateEntry<T>(identifier, value);
+            return category.CreateEntry<T>(identifier, value);
         }
-        else
-        {
-            entry = category.GetEntry<T>(identifier);
-            entry.Value = value;
-        }
+        var entry = category.GetEntry<T>(identifier);
+        entry.Value = value;
         return entry;
     }
 }

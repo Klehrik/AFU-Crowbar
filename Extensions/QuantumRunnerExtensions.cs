@@ -14,7 +14,7 @@ public static class QuantumRunnerExtensions
         {
             return null;
         }
-        return game.Frames.Verified;
+        return game.Frames?.Verified;
     }
 
     /// <summary>
@@ -27,6 +27,6 @@ public static class QuantumRunnerExtensions
         {
             return null;
         }
-        return game.Frames.Predicted;
+        return game.Frames?.Predicted;
     }
 }
