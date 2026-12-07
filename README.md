@@ -102,3 +102,9 @@ public static bool IsHost()
 // Prints a list of components belonging to a Quantum entity.
 public static void PrintComponentList(EntityRef r)
 ```
+
+### Extensions
+```cs
+// Creates a new entry with the given identifier, or overwrites the existing one.
+public static MelonPreferences_Entry<T> OverwriteEntry<T>(this MelonPreferences_Category category, string identifier, T value)
+```
