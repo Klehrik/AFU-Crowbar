@@ -7,7 +7,7 @@
 		<LangVersion>default</LangVersion>
 		<IsPackable>false</IsPackable>
 		<AssemblyVersion>1.0.0.0</AssemblyVersion>
-		<FileVersion>1.0.7</FileVersion>
+		<FileVersion>1.0.8</FileVersion>
 		<NeutralLanguage>en-US</NeutralLanguage>
 		<AssemblyName>Crowbar</AssemblyName>
 		<LangVersion>latest</LangVersion>
@@ -595,6 +595,7 @@
 		<Compile Include="ActionMenu.cs" />
 		<Compile Include="Command.cs" />
 		<Compile Include="Core.cs" />
+		<Compile Include="Extensions.cs" />
 		<Compile Include="Misc.cs" />
 		<Compile Include="Packet.cs" />
 		<Content Include="Directory.Build.props" />

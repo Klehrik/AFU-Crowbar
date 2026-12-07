@@ -1,3 +1,6 @@
+### 1.0.8
+- Added MelonPreferences extension `OverwriteEntry`.
+
 ### 1.0.7
 - Added AirframeAPI dependency and tags.
 
