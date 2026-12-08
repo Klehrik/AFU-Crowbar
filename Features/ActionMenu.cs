@@ -9,20 +9,15 @@ namespace Crowbar.Features;
 /// </summary>
 public static class ActionMenu
 {
-    private static readonly List<Action> callbacks = new List<Action>();
-    private static readonly Dictionary<int, string> indexToLabel = new Dictionary<int, string>();
-    private static int currentIndex = 0;
+    private static readonly Dictionary<int, string> indexToLabel = new();
     private static bool collecting = false;
+    private static int currentIndex = 0;
     private static RadialMenu_Component.Actions instance;
 
     /// <summary>
-    /// Registers a function to be called whenever option collection happens for the menu.
+    /// Occurs when option collection happens for the menu.
     /// </summary>
-    /// <param name="callback"><c>AddOption</c> should be called in here to add options.</param>
-    public static void RegisterForCollection(Action callback)
-    {
-        callbacks.Add(callback);
-    }
+    public static event Action? Collection;
 
     /// <summary>
     /// Adds an option to the action menu.
@@ -53,10 +48,7 @@ public static class ActionMenu
     {
         currentIndex = instance.items.Count;
         collecting = true;
-        foreach (var callback in callbacks)
-        {
-            callback();
-        }
+        Collection?.Invoke();
         collecting = false;
     }
 
@@ -66,7 +58,7 @@ public static class ActionMenu
     public class Option
     {
         private static int idCounter = 10000;
-        internal static readonly Dictionary<int, Action> callbacks = new Dictionary<int, Action>();
+        internal static readonly Dictionary<int, Option> options = new();
 
         /// <summary>
         /// The unique action ID of the option. <br></br>
@@ -80,17 +72,24 @@ public static class ActionMenu
         /// </summary>
         public string Label { get; set; }
 
-        /// <param name="callback">The function to call when the option is selected.</param>
-        public Option(Action callback, string label)
+        /// <summary>
+        /// Occurs when the option is selected.
+        /// </summary>
+        public event Action? Selected;
+
+        /// <param name="label">The default label for the option.</param>
+        public Option(string label)
         {
             ID = idCounter++;
             Label = label;
-            callbacks[ID] = callback;
+            options[ID] = this;
         }
 
-        /// <param name="callback">The function to call when the option is selected.</param>
-        public Option(Action callback) : this(callback, "unknown")
+        public Option() : this("unknown") { }
+
+        internal void Invoke()
         {
+            Selected?.Invoke();
         }
     }
 
@@ -128,9 +127,9 @@ public static class ActionMenu
         static void HandleSelectionPostfix(RadialMenu_Component __instance, ref int selectedItemIndex, ref int selectedItemValue)
         {
             // Intercept action IDs that are used here
-            if (Option.callbacks.ContainsKey(selectedItemValue))
+            if (Option.options.ContainsKey(selectedItemValue))
             {
-                Option.callbacks[selectedItemValue]();
+                Option.options[selectedItemValue].Invoke();
 
                 // Set these to `-1` so they don't end
                 // up doing anything for other players.

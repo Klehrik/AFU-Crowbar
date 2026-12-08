@@ -11,34 +11,27 @@ Small miscellaneous library for Airframe Ultra modding.
 ### `Crowbar.Features`
 #### ActionMenu
 ```cs
-var option = new ActionMenu.Option(
-    // This function will run when the option is selected
-    () =>
-    {
-        LoggerInstance.Msg("Hello world!");
-    },
+var option = new ActionMenu.Option("hello world")  // Default option label (optional)
+option.Selected += () =>
+{
+    LoggerInstance.Msg("Hello world!");
+}
 
-    // Set default option label
-    "hello world"
-);
+// This event occurs when options are being collected for the menu
+ActionMenu.Collection += () =>
+{
+    // Add option with default label
+    ActionMenu.AddOption(option);
 
-// This function will run when options are being collected for the menu
-ActionMenu.RegisterForCollection(
-    () =>
-    {
-        // Add option with default label
-        ActionMenu.AddOption(option);
+    // Add option with specified text
+    ActionMenu.AddOption(option, "foo");
 
-        // Add option with specified text
-        ActionMenu.AddOption(option, "foo");
+    // Add grayed out (unselectable) option with default label
+    ActionMenu.AddOption(option, false);
 
-        // Add grayed out (unselectable) option with default label
-        ActionMenu.AddOption(option, false);
-
-        // Add grayed out (unselectable) option with specified text
-        ActionMenu.AddOption(option, "bar", false);
-    }
-);
+    // Add grayed out (unselectable) option with specified text
+    ActionMenu.AddOption(option, "bar", false);
+}
 ```
 
 #### Command
@@ -123,4 +116,10 @@ public static Frame? GetVerifiedFrame(this QuantumRunner runner)
 
 // Returns the most recent predicted `Il2CppQuantum.Frame` if it exists.
 public static Frame? GetPredictedFrame(this QuantumRunner runner)
+
+// Returns `true` if the most recent verified `Il2CppQuantum.Frame` exists.
+public static bool TryGetVerifiedFrame(this QuantumRunner runner, out Frame f)
+
+// Returns `true` if the most recent predicted `Il2CppQuantum.Frame` exists.
+public static bool TryGetPredictedFrame(this QuantumRunner runner, out Frame f)
 ```

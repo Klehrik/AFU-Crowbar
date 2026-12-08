@@ -10,11 +10,10 @@
             Works by hijacking <c>SpecialActionCommand</c> and using unique action IDs.
             </summary>
         </member>
-        <member name="M:Crowbar.Features.ActionMenu.RegisterForCollection(System.Action)">
+        <member name="E:Crowbar.Features.ActionMenu.Collection">
             <summary>
-            Registers a function to be called whenever option collection happens for the menu.
+            Occurs when option collection happens for the menu.
             </summary>
-            <param name="callback"><c>AddOption</c> should be called in here to add options.</param>
         </member>
         <member name="M:Crowbar.Features.ActionMenu.AddOption(Crowbar.Features.ActionMenu.Option,System.String,System.Boolean)">
             <summary>
@@ -47,11 +46,13 @@
             Used if one is not explicitly passed to <c>AddOption</c>.
             </summary>
         </member>
-        <member name="M:Crowbar.Features.ActionMenu.Option.#ctor(System.Action,System.String)">
-            <param name="callback">The function to call when the option is selected.</param>
+        <member name="E:Crowbar.Features.ActionMenu.Option.Selected">
+            <summary>
+            Occurs when the option is selected.
+            </summary>
         </member>
-        <member name="M:Crowbar.Features.ActionMenu.Option.#ctor(System.Action)">
-            <param name="callback">The function to call when the option is selected.</param>
+        <member name="M:Crowbar.Features.ActionMenu.Option.#ctor(System.String)">
+            <param name="label">The default label for the option.</param>
         </member>
         <member name="T:Crowbar.Features.Command">
             <summary>
@@ -116,6 +117,16 @@
         <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.GetPredictedFrame(Il2CppQuantum.QuantumRunner)">
             <summary>
             Returns the most recent predicted <c>Il2CppQuantum.Frame</c> if it exists.
+            </summary>
+        </member>
+        <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.TryGetVerifiedFrame(Il2CppQuantum.QuantumRunner,Il2CppQuantum.Frame@)">
+            <summary>
+            Returns <c>true</c> if the most recent verified <c>Il2CppQuantum.Frame</c> exists.
+            </summary>
+        </member>
+        <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.TryGetPredictedFrame(Il2CppQuantum.QuantumRunner,Il2CppQuantum.Frame@)">
+            <summary>
+            Returns <c>true</c> if the most recent predicted <c>Il2CppQuantum.Frame</c> exists.
             </summary>
         </member>
         <member name="T:Crowbar.Utils.Misc">

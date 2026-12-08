@@ -14,7 +14,7 @@ public static class QuantumRunnerExtensions
         {
             return null;
         }
-        return game.Frames?.Verified;
+        return game.Frames.Verified;
     }
 
     /// <summary>
@@ -27,6 +27,36 @@ public static class QuantumRunnerExtensions
         {
             return null;
         }
-        return game.Frames?.Predicted;
+        return game.Frames.Predicted;
+    }
+
+    /// <summary>
+    /// Returns <c>true</c> if the most recent verified <c>Il2CppQuantum.Frame</c> exists.
+    /// </summary>
+    public static bool TryGetVerifiedFrame(this QuantumRunner runner, out Frame f)
+    {
+        var _f = runner.GetVerifiedFrame();
+        if (_f == null)
+        {
+            f = default!;
+            return false;
+        }
+        f = _f;
+        return true;
+    }
+
+    /// <summary>
+    /// Returns <c>true</c> if the most recent predicted <c>Il2CppQuantum.Frame</c> exists.
+    /// </summary>
+    public static bool TryGetPredictedFrame(this QuantumRunner runner, out Frame f)
+    {
+        var _f = runner.GetPredictedFrame();
+        if (_f == null)
+        {
+            f = default!;
+            return false;
+        }
+        f = _f;
+        return true;
     }
 }

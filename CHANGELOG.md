@@ -1,6 +1,7 @@
-### 1.0.8
+### 1.1.0
 - Moved classes into subnamespaces.
 - Added some extensions.
+- Original callback registration/passing in features have been replaced with events.
 
 ### 1.0.7
 - Added AirframeAPI dependency and tags.
