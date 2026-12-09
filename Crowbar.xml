@@ -6,9 +6,11 @@
     <members>
         <member name="T:Crowbar.Features.ActionMenu">
             <summary>
-            Allows for adding new options to the action menu. <br></br>
-            Works by hijacking <c>SpecialActionCommand</c> and using unique action IDs.
+            Allows for adding new options to the action menu.
             </summary>
+            <remarks>
+            Works by hijacking <see cref="T:Il2CppQuantum.SpecialActionCommand"/> and using unique IDs.
+            </remarks>
         </member>
         <member name="E:Crowbar.Features.ActionMenu.Collection">
             <summary>
@@ -19,14 +21,14 @@
             <summary>
             Adds an option to the action menu.
             </summary>
-            <param name="selectable">If <c>false</c>, the option will be grayed out. <br></br><c>true</c> by default.</param>
+            <param name="selectable"><see langword="false"/> to gray out the option; otherwise, <see langword="true"/>.</param>
             <exception cref="T:System.InvalidOperationException"></exception>
         </member>
         <member name="M:Crowbar.Features.ActionMenu.AddOption(Crowbar.Features.ActionMenu.Option,System.Boolean)">
             <summary>
             Adds an option to the action menu.
             </summary>
-            <param name="selectable">If <c>false</c>, the option will be grayed out. <br></br><c>true</c> by default.</param>
+            <param name="selectable"><see langword="false"/> to gray out the option; otherwise, <see langword="true"/>.</param>
             <exception cref="T:System.InvalidOperationException"></exception>
         </member>
         <member name="T:Crowbar.Features.ActionMenu.Option">
@@ -36,15 +38,19 @@
         </member>
         <member name="P:Crowbar.Features.ActionMenu.Option.ID">
             <summary>
-            The unique action ID of the option. <br></br>
-            These start at <c>10000</c>.
+            The unique action ID of the option.
             </summary>
+            <remarks>
+            These start at <c>10000</c>.
+            </remarks>
         </member>
         <member name="P:Crowbar.Features.ActionMenu.Option.Label">
             <summary>
-            The default label for the option. <br></br>
-            Used if one is not explicitly passed to <c>AddOption</c>.
+            The default label for the option.
             </summary>
+            <remarks>
+            Used if one is not explicitly passed to <c>AddOption</c>.
+            </remarks>
         </member>
         <member name="E:Crowbar.Features.ActionMenu.Option.Selected">
             <summary>
@@ -56,37 +62,49 @@
         </member>
         <member name="T:Crowbar.Features.Command">
             <summary>
-            Allows for creating custom DeterministicCommands. <br></br>
-            Works by hijacking <c>SpecialActionCommand</c> and using unique action IDs.
+            Allows for creating custom DeterministicCommands.
             </summary>
+            <remarks>
+            DeterministicCommands execute for all clients on the same verified frame number. <br></br>
+            Works by hijacking <see cref="T:Il2CppQuantum.SpecialActionCommand"/> and using unique IDs.
+            </remarks>
         </member>
         <member name="P:Crowbar.Features.Command.Identifier">
             <summary>
             The unique identifier for this command.
             </summary>
         </member>
-        <member name="M:Crowbar.Features.Command.#ctor(System.String,System.Action{Il2CppQuantum.Frame})">
-            <param name="callback"><para>The function to call when the command is sent.</para> <para>It is called for every client, including the caller. <br></br>For the caller specifically, it is called multiple times (on every predicted frame <br></br>plus the final verified one); if you don't want this, add a check for <c>Frame.IsVerified</c>.</para></param>
+        <member name="E:Crowbar.Features.Command.Executed">
+            <summary>
+            Occurs when the command is executed.
+            </summary>
+            <remarks>
+            This will run multiple times for the caller <br></br>
+            (on every predicted frame and the final verified one); <br></br>
+            check for <c>f.IsVerified</c> to have it only run once.
+            </remarks>
         </member>
-        <member name="M:Crowbar.Features.Command.Send(System.String@)">
+        <member name="M:Crowbar.Features.Command.#ctor(System.String)">
+            <summary>
+            Represents a custom DeterministicCommand.
+            </summary>
+            <param name="identifier">The identifier for the command. <br></br>Consider prepending your mod name or something.</param>
+        </member>
+        <member name="M:Crowbar.Features.Command.Send(System.Boolean)">
             <summary>
             Executes the command for every client.
             </summary>
-            <param name="error">The error message on a fail (usually when the local <c>Humanoid_View</c> does not exist yet).</param>
-            <returns><c>true</c> if successful.</returns>
-        </member>
-        <member name="M:Crowbar.Features.Command.Send">
-            <summary>
-            Executes the command for every client.
-            </summary>
-            <returns><c>true</c> if successful.</returns>
+            <param name="logError"><see langword="true"/> to log an error message on a fail (usually when the local <c>Humanoid_View</c> does not exist yet); otherwise <see langword="false"/>.</param>
+            <returns><see langword="true"/> if successful.</returns>
         </member>
         <member name="T:Crowbar.Features.Packet">
             <summary>
             Allows for sending an arbitrary string dictionary to all other players; this should <i>not</i> be done often. <br></br>
-            Works by making use of <c>Realtime.Player.CustomProperties</c>. <br></br><br></br>
-            Do <i>not</i> use the key <c>"__identifier"</c> since that is reserved for internal use.
             </summary>
+            <remarks>
+            Works by making use of <see cref="P:Il2CppPhoton.Realtime.Player.CustomProperties"/>. <br></br>
+            Do <i>not</i> use the key <c>"__identifier"</c> since that is reserved for internal use.
+            </remarks>
         </member>
         <member name="P:Crowbar.Features.Packet.Identifier">
             <summary>
@@ -100,33 +118,33 @@
             <summary>
             Sends an arbitrary string dictionary to all other clients.
             </summary>
-            <returns><c>true</c> if successful.</returns>
+            <returns><see langword="true"/> if successful.</returns>
         </member>
         <member name="M:Crowbar.Extensions.MelonPreferencesExtensions.OverwriteEntry``1(MelonLoader.MelonPreferences_Category,System.String,``0)">
             <summary>
-            Creates a new entry with the given identifier, or overwrites the existing one. <br></br>
+            Creates a new entry with the given identifier, or overwrites the existing one.
             </summary>
             <param name="identifier">The entry identifier.</param>
             <param name="value">The value to write.</param>
         </member>
         <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.GetVerifiedFrame(Il2CppQuantum.QuantumRunner)">
             <summary>
-            Returns the most recent verified <c>Il2CppQuantum.Frame</c> if it exists.
+            Returns the most recent verified <see cref="T:Il2CppQuantum.Frame"/> if it exists.
             </summary>
         </member>
         <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.GetPredictedFrame(Il2CppQuantum.QuantumRunner)">
             <summary>
-            Returns the most recent predicted <c>Il2CppQuantum.Frame</c> if it exists.
+            Returns the most recent predicted <see cref="T:Il2CppQuantum.Frame"/> if it exists.
             </summary>
         </member>
         <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.TryGetVerifiedFrame(Il2CppQuantum.QuantumRunner,Il2CppQuantum.Frame@)">
             <summary>
-            Returns <c>true</c> if the most recent verified <c>Il2CppQuantum.Frame</c> exists.
+            Returns <see langword="true"/> if the most recent verified <see cref="T:Il2CppQuantum.Frame"/> exists.
             </summary>
         </member>
         <member name="M:Crowbar.Extensions.QuantumRunnerExtensions.TryGetPredictedFrame(Il2CppQuantum.QuantumRunner,Il2CppQuantum.Frame@)">
             <summary>
-            Returns <c>true</c> if the most recent predicted <c>Il2CppQuantum.Frame</c> exists.
+            Returns <see langword="true"/> if the most recent predicted <see cref="T:Il2CppQuantum.Frame"/> exists.
             </summary>
         </member>
         <member name="T:Crowbar.Utils.Misc">
@@ -136,13 +154,13 @@
         </member>
         <member name="M:Crowbar.Utils.Misc.GetLocalHumanoidView">
             <summary>
-            Returns the <c>Humanoid_View</c> belonging to the local player.
+            Returns the <see cref="T:Il2CppView_Humanoid.Humanoid_View"/> belonging to the local player if it exists.
             </summary>
         </member>
         <member name="M:Crowbar.Utils.Misc.IsHost">
             <summary>
-            Returns <c>true</c> if this client is the room host. <br></br>
-            Always <c>true</c> outside of an online room.
+            Returns <see langword="true"/> if this client is the room host. <br></br>
+            Always <see langword="true"/> outside of an online room.
             </summary>
         </member>
         <member name="M:Crowbar.Utils.Misc.PrintComponentList(Il2CppQuantum.EntityRef)">

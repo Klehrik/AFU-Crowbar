@@ -5,7 +5,7 @@ namespace Crowbar.Extensions;
 public static class QuantumRunnerExtensions
 {
     /// <summary>
-    /// Returns the most recent verified <c>Il2CppQuantum.Frame</c> if it exists.
+    /// Returns the most recent verified <see cref="Frame"/> if it exists.
     /// </summary>
     public static Frame? GetVerifiedFrame(this QuantumRunner runner)
     {
@@ -18,7 +18,7 @@ public static class QuantumRunnerExtensions
     }
 
     /// <summary>
-    /// Returns the most recent predicted <c>Il2CppQuantum.Frame</c> if it exists.
+    /// Returns the most recent predicted <see cref="Frame"/> if it exists.
     /// </summary>
     public static Frame? GetPredictedFrame(this QuantumRunner runner)
     {
@@ -31,7 +31,7 @@ public static class QuantumRunnerExtensions
     }
 
     /// <summary>
-    /// Returns <c>true</c> if the most recent verified <c>Il2CppQuantum.Frame</c> exists.
+    /// Returns <see langword="true"/> if the most recent verified <see cref="Frame"/> exists.
     /// </summary>
     public static bool TryGetVerifiedFrame(this QuantumRunner runner, out Frame f)
     {
@@ -46,7 +46,7 @@ public static class QuantumRunnerExtensions
     }
 
     /// <summary>
-    /// Returns <c>true</c> if the most recent predicted <c>Il2CppQuantum.Frame</c> exists.
+    /// Returns <see langword="true"/> if the most recent predicted <see cref="Frame"/> exists.
     /// </summary>
     public static bool TryGetPredictedFrame(this QuantumRunner runner, out Frame f)
     {

@@ -6,9 +6,11 @@ namespace Crowbar.Features;
 
 /// <summary>
 /// Allows for sending an arbitrary string dictionary to all other players; this should <i>not</i> be done often. <br></br>
-/// Works by making use of <c>Realtime.Player.CustomProperties</c>. <br></br><br></br>
-/// Do <i>not</i> use the key <c>"__identifier"</c> since that is reserved for internal use.
 /// </summary>
+/// <remarks>
+/// Works by making use of <see cref="Il2CppPhoton.Realtime.Player.CustomProperties"/>. <br></br>
+/// Do <i>not</i> use the key <c>"__identifier"</c> since that is reserved for internal use.
+/// </remarks>
 public class Packet
 {
     private const string CustomPropertyName = "Crowbar_Packet";
@@ -35,7 +37,7 @@ public class Packet
     /// <summary>
     /// Sends an arbitrary string dictionary to all other clients.
     /// </summary>
-    /// <returns><c>true</c> if successful.</returns>
+    /// <returns><see langword="true"/> if successful.</returns>
     public bool Send(Dictionary<string, string> dict)
     {
         var controllerInstance = PhotonController.instance;

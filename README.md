@@ -11,11 +11,11 @@ Small miscellaneous library for Airframe Ultra modding.
 ### `Crowbar.Features`
 #### ActionMenu
 ```cs
-var option = new ActionMenu.Option("hello world")  // Default option label (optional)
+var option = new ActionMenu.Option("hello world");  // Default option label (optional)
 option.Selected += () =>
 {
     LoggerInstance.Msg("Hello world!");
-}
+};
 
 // This event occurs when options are being collected for the menu
 ActionMenu.Collection += () =>
@@ -36,23 +36,21 @@ ActionMenu.Collection += () =>
 
 #### Command
 ```cs
-var cmd = new Command(
-    // The unique identifier for the command; consider prepending your mod name or something
-    "myMod_myCommand",
+var cmd = new Command("myMod_myCommand");   // The unique identifier for the command;
+                                            // consider prepending your mod name or something
 
-    // This function will run when the command is sent
-    // It executes for all players, including the caller
-    (Il2CppQuantum.Frame f) =>
-    {
-        LoggerInstance.Msg("AAAAHHHRGH!");
+// This function will run when the command is sent
+// It executes for all players, including the caller
+cmd.Executed += (Il2CppQuantum.Frame f) =>
+{
+    LoggerInstance.Msg("AAAAHHHRGH!");
 
-        // For the caller specifically, this will run
-        // multiple times (on every predicted frame + the final verified one)
-        // If you don't want this, add a check for `f.IsVerified`
-        if (!f.IsVerified) return;
-        LoggerInstance.Msg("This line prints once");
-    }
-);
+    // For the caller specifically, this will run
+    // multiple times (on every predicted frame + the final verified one)
+    // If you don't want this, add a check for `f.IsVerified`
+    if (!f.IsVerified) return;
+    LoggerInstance.Msg("This line prints once");
+};
 
 // Execute the command for all players
 // Returns `true` if successful

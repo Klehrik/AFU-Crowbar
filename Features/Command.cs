@@ -1,27 +1,40 @@
 ﻿using System.Text;
-using Crowbar.Utils;
 using HarmonyLib;
 using Il2CppQuantum;
 using Il2CppQuantum_Core;
+using Crowbar.Utils;
 
 namespace Crowbar.Features;
 
 /// <summary>
-/// Allows for creating custom DeterministicCommands. <br></br>
-/// Works by hijacking <c>SpecialActionCommand</c> and using unique action IDs.
+/// Allows for creating custom DeterministicCommands.
 /// </summary>
+/// <remarks>
+/// DeterministicCommands execute for all clients on the same verified frame number. <br></br>
+/// Works by hijacking <see cref="Il2CppQuantum.SpecialActionCommand"/> and using unique IDs.
+/// </remarks>
 public class Command
 {
     private static int idCounter = 20000;
+    private static readonly Dictionary<string, Command> commands = new();
     private static readonly Dictionary<int, string> idToIdentifier = new Dictionary<int, string>();
     private static readonly Dictionary<string, int> identifierToId = new Dictionary<string, int>();
-    private static readonly Dictionary<string, Action<Frame>> callbacks = new Dictionary<string, Action<Frame>>();
     private static Packet packet;
 
     /// <summary>
     /// The unique identifier for this command.
     /// </summary>
     public string Identifier { get; }
+
+    /// <summary>
+    /// Occurs when the command is executed.
+    /// </summary>
+    /// <remarks>
+    /// This will run multiple times for the caller <br></br>
+    /// (on every predicted frame and the final verified one); <br></br>
+    /// check for <c>f.IsVerified</c> to have it only run once.
+    /// </remarks>
+    public event Action<Frame>? Executed;
 
     static Command()
     {
@@ -69,16 +82,19 @@ public class Command
         );
     }
 
-    /// <param name="callback"><para>The function to call when the command is sent.</para> <para>It is called for every client, including the caller. <br></br>For the caller specifically, it is called multiple times (on every predicted frame <br></br>plus the final verified one); if you don't want this, add a check for <c>Frame.IsVerified</c>.</para></param>
-    public Command(string identifier, Action<Frame> callback)
+    /// <summary>
+    /// Represents a custom DeterministicCommand.
+    /// </summary>
+    /// <param name="identifier">The identifier for the command. <br></br>Consider prepending your mod name or something.</param>
+    public Command(string identifier)
     {
-        if (callbacks.ContainsKey(identifier))
+        if (commands.ContainsKey(identifier))
         {
             throw new ArgumentException($"Identifier '{identifier}' is already in use.");
         }
 
         Identifier = identifier;
-        callbacks[Identifier] = callback;
+        commands[Identifier] = this;
 
         var ID = idCounter++;
         idToIdentifier[ID] = identifier;
@@ -88,42 +104,35 @@ public class Command
     /// <summary>
     /// Executes the command for every client.
     /// </summary>
-    /// <param name="error">The error message on a fail (usually when the local <c>Humanoid_View</c> does not exist yet).</param>
-    /// <returns><c>true</c> if successful.</returns>
-    public bool Send(out string error)
+    /// <param name="logError"><see langword="true"/> to log an error message on a fail (usually when the local <c>Humanoid_View</c> does not exist yet); otherwise <see langword="false"/>.</param>
+    /// <returns><see langword="true"/> if successful.</returns>
+    public bool Send(bool logError = false)
     {
         var game = QuantumRunner.Default?.Game;
         if (game == null)
         {
-            error = $"Command '{Identifier}': 'QuantumRunner.Default.Game' is null";
+            if (logError)
+            {
+                Core.Logger.Error($"Command '{Identifier}': 'QuantumRunner.Default.Game' is null");
+            }
             return false;
         }
-
         var view = Misc.GetLocalHumanoidView();
         if (view == null)
         {
-            error = $"Command '{Identifier}': Cannot find local Humanoid_View";
+            if (logError)
+            {
+                Core.Logger.Error($"Command '{Identifier}': Cannot find local 'Humanoid_View'");
+            }
             return false;
         }
-
         var cmd = new SpecialActionCommand
         {
             action = identifierToId[Identifier],
             player = view.playerEntityRef
         };
         game.SendCommand(cmd);
-
-        error = "";
         return true;
-    }
-
-    /// <summary>
-    /// Executes the command for every client.
-    /// </summary>
-    /// <returns><c>true</c> if successful.</returns>
-    public bool Send()
-    {
-        return Send(out _);
     }
 
     [HarmonyPatch(typeof(SpecialActionCommand), nameof(SpecialActionCommand.Execute))]
@@ -136,12 +145,12 @@ public class Command
             if (idToIdentifier.ContainsKey(ID))
             {
                 var identifier = idToIdentifier[ID];
-                if (callbacks.ContainsKey(identifier))
+                if (commands.ContainsKey(identifier))
                 {
                     // This will run multiple times for the caller
-                    // (on every predicted frame and the final verified one)
-                    // Check for `f.IsVerified` to have it only run once
-                    callbacks[identifier](f);
+                    // (on every predicted frame and the final verified one);
+                    // check for `f.IsVerified` to have it only run once
+                    commands[identifier].Executed?.Invoke(f);
                     return false;
                 }
             }

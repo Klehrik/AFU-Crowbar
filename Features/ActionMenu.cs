@@ -4,9 +4,11 @@ using Il2CppHUD;
 namespace Crowbar.Features;
 
 /// <summary>
-/// Allows for adding new options to the action menu. <br></br>
-/// Works by hijacking <c>SpecialActionCommand</c> and using unique action IDs.
+/// Allows for adding new options to the action menu.
 /// </summary>
+/// <remarks>
+/// Works by hijacking <see cref="Il2CppQuantum.SpecialActionCommand"/> and using unique IDs.
+/// </remarks>
 public static class ActionMenu
 {
     private static readonly Dictionary<int, string> indexToLabel = new();
@@ -22,7 +24,7 @@ public static class ActionMenu
     /// <summary>
     /// Adds an option to the action menu.
     /// </summary>
-    /// <param name="selectable">If <c>false</c>, the option will be grayed out. <br></br><c>true</c> by default.</param>
+    /// <param name="selectable"><see langword="false"/> to gray out the option; otherwise, <see langword="true"/>.</param>
     /// <exception cref="InvalidOperationException"></exception>
     public static void AddOption(Option option, string label, bool selectable = true)
     {
@@ -37,7 +39,7 @@ public static class ActionMenu
     /// <summary>
     /// Adds an option to the action menu.
     /// </summary>
-    /// <param name="selectable">If <c>false</c>, the option will be grayed out. <br></br><c>true</c> by default.</param>
+    /// <param name="selectable"><see langword="false"/> to gray out the option; otherwise, <see langword="true"/>.</param>
     /// <exception cref="InvalidOperationException"></exception>
     public static void AddOption(Option option, bool selectable = true)
     {
@@ -61,15 +63,19 @@ public static class ActionMenu
         internal static readonly Dictionary<int, Option> options = new();
 
         /// <summary>
-        /// The unique action ID of the option. <br></br>
-        /// These start at <c>10000</c>.
+        /// The unique action ID of the option.
         /// </summary>
+        /// <remarks>
+        /// These start at <c>10000</c>.
+        /// </remarks>
         public int ID { get; }
 
         /// <summary>
-        /// The default label for the option. <br></br>
-        /// Used if one is not explicitly passed to <c>AddOption</c>.
+        /// The default label for the option.
         /// </summary>
+        /// <remarks>
+        /// Used if one is not explicitly passed to <c>AddOption</c>.
+        /// </remarks>
         public string Label { get; set; }
 
         /// <summary>

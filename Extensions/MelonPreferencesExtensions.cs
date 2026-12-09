@@ -5,7 +5,7 @@ namespace Crowbar.Extensions;
 public static class MelonPreferencesExtensions
 {
     /// <summary>
-    /// Creates a new entry with the given identifier, or overwrites the existing one. <br></br>
+    /// Creates a new entry with the given identifier, or overwrites the existing one.
     /// </summary>
     /// <param name="identifier">The entry identifier.</param>
     /// <param name="value">The value to write.</param>

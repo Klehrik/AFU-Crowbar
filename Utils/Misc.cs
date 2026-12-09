@@ -12,11 +12,14 @@ public static class Misc
     private static Humanoid_View localHumanoidView;
 
     /// <summary>
-    /// Returns the <c>Humanoid_View</c> belonging to the local player.
+    /// Returns the <see cref="Humanoid_View"/> belonging to the local player if it exists.
     /// </summary>
-    public static Humanoid_View GetLocalHumanoidView()
+    public static Humanoid_View? GetLocalHumanoidView()
     {
-        if (localHumanoidView != null) return localHumanoidView;
+        if (localHumanoidView != null)
+        {
+            return localHumanoidView;
+        }
 
         var views = UnityEngine.Object.FindObjectsByType<Humanoid_View>(FindObjectsSortMode.None);
         foreach (var view in views)
@@ -31,8 +34,8 @@ public static class Misc
     }
 
     /// <summary>
-    /// Returns <c>true</c> if this client is the room host. <br></br>
-    /// Always <c>true</c> outside of an online room.
+    /// Returns <see langword="true"/> if this client is the room host. <br></br>
+    /// Always <see langword="true"/> outside of an online room.
     /// </summary>
     public static bool IsHost()
     {
